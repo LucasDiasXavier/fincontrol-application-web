@@ -18,6 +18,27 @@
     gap: 10px;
 }
 
+.fc-chart-plot {
+    position: relative;
+    height: 340px;
+    margin-top: 12px;
+    padding: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 12px;
+    background-color: #171a2b;
+    background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(34, 211, 238, 0.1), transparent 68%),
+        linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+    background-size: auto, 36px 36px, 36px 36px;
+}
+
+.fc-chart-plot canvas {
+    position: relative;
+    z-index: 1;
+}
+
 .fc-card-top {
     display: flex;
     align-items: center;

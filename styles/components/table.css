@@ -6,6 +6,7 @@ table.fc-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 14px;
+    margin-top: 18px;
 }
 
 .fc-table th {
@@ -17,6 +18,7 @@ table.fc-table {
     letter-spacing: 0.03em;
     padding: 0 10px 10px;
     border-bottom: 1px solid var(--border);
+    
 }
 
 .fc-table td {
@@ -34,6 +36,49 @@ table.fc-table {
     text-align: center;
     color: var(--text-muted);
     padding: 28px 10px;
+}
+
+.fc-payables-alert {
+    margin: 0 0 18px;
+    padding: 14px 16px;
+    border: 1px solid #f59e0b;
+    border-radius: 10px;
+    background: #fffbeb;
+    color: #92400e;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.fc-payable-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.fc-pay-btn {
+    padding: 7px 12px;
+    font-size: 13px;
+}
+
+.fc-payable-paid {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--success);
+    font-weight: 700;
+}
+
+.fc-payable-paid-indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--success);
+    color: #FFFFFF;
+    font-size: 12px;
+    line-height: 1;
 }
 
 /* Responsividade */

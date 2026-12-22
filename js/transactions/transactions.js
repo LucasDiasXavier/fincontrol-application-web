@@ -103,3 +103,57 @@ export function excluirTransacao(id) {
 
     return false;
 }
+
+export function excluirTransacoesDaContaPagar(conta) {
+    const transacoesOriginais = transacoes;
+    const pagamentosLegados = transacoes.filter(function (transacao) {
+        return (
+            conta.pago === true &&
+            Number.isFinite(conta.valor) &&
+            conta.valor > 0 &&
+            (transacao.contaPagarId === undefined ||
+                transacao.contaPagarId === null) &&
+            transacao.tipo === 'despesa' &&
+            transacao.descricao === conta.descricao &&
+            Number(transacao.valor) === conta.valor &&
+            transacao.data === conta.vencimento
+        );
+    });
+    const possuiVinculoDireto = transacoes.some(function (transacao) {
+        return (
+            transacao.contaPagarId !== undefined &&
+            String(transacao.contaPagarId) === String(conta.id)
+        );
+    });
+
+    if (
+        conta.pago === true &&
+        !possuiVinculoDireto &&
+        pagamentosLegados.length > 1
+    ) {
+        return false;
+    }
+
+    const pagamentoLegado =
+        pagamentosLegados.length === 1 ? pagamentosLegados[0] : null;
+    const transacoesAtualizadas = transacoes.filter(function (transacao) {
+        const vinculadaPeloId =
+            transacao.contaPagarId !== undefined &&
+            String(transacao.contaPagarId) === String(conta.id);
+
+        return !vinculadaPeloId && transacao !== pagamentoLegado;
+    });
+
+    if (transacoesAtualizadas.length === transacoes.length) {
+        return true;
+    }
+
+    transacoes = transacoesAtualizadas;
+
+    if (salvarTransacoes(transacoes)) {
+        return true;
+    }
+
+    transacoes = transacoesOriginais;
+    return false;
+}

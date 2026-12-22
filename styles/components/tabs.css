@@ -6,7 +6,8 @@
 
 #fc-tab-dashboard,
 #fc-tab-resumo,
-#fc-tab-novo {
+#fc-tab-novo,
+#fc-tab-contas {
     display: none;
 }
 
@@ -42,7 +43,8 @@
 
 .fc-tab-nav label .fa-coins,
 .fc-tab-nav label .fa-chart-line,
-.fc-tab-nav label .fa-money-bill-transfer {
+.fc-tab-nav label .fa-money-bill-transfer,
+.fc-tab-nav label .fa-wallet {
     font-size: 1.2rem;
     margin-left: 0.4rem;
     color: #b5f0cb;
@@ -50,7 +52,8 @@
 
 #fc-tab-dashboard:checked ~ .fc-tab-nav label[for="fc-tab-dashboard"],
 #fc-tab-resumo:checked ~ .fc-tab-nav label[for="fc-tab-resumo"],
-#fc-tab-novo:checked ~ .fc-tab-nav label[for="fc-tab-novo"] {
+#fc-tab-novo:checked ~ .fc-tab-nav label[for="fc-tab-novo"],
+#fc-tab-contas:checked ~ .fc-tab-nav label[for="fc-tab-contas"] {
     background: var(--primary);
     color: #FFFFFF;
 }
@@ -63,7 +66,8 @@
 
 #fc-tab-dashboard:checked ~ #fc-panel-dashboard,
 #fc-tab-resumo:checked ~ #fc-panel-resumo,
-#fc-tab-novo:checked ~ #fc-panel-novo {
+#fc-tab-novo:checked ~ #fc-panel-novo,
+#fc-tab-contas:checked ~ #fc-panel-contas {
     display: block;
 }
 

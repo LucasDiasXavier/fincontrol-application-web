@@ -47,21 +47,43 @@ export function atualizarGrafico() {
     if (!canvas) return;
 
     instanciaGrafico = new Chart(canvas.getContext('2d'), {
-        type: 'bar',
+        type: 'line',
         data: {
             labels: NOMES_MESES,
             datasets: [
                 {
                     label: 'Receitas',
                     data: dadosReceitas,
-                    backgroundColor: '#2e7d32',
-                    borderRadius: 4
+                    borderColor: '#22d3ee',
+                    backgroundColor: '#22d3ee',
+                    borderWidth: 3,
+                    borderCapStyle: 'round',
+                    borderJoinStyle: 'round',
+                    pointBackgroundColor: '#22d3ee',
+                    pointBorderColor: '#e0fbff',
+                    pointBorderWidth: 1.5,
+                    pointRadius: 0,
+                    pointHoverRadius: 6,
+                    pointHitRadius: 8,
+                    cubicInterpolationMode: 'monotone',
+                    tension: 0.4
                 },
                 {
                     label: 'Despesas',
                     data: dadosDespesas,
-                    backgroundColor: '#c62828',
-                    borderRadius: 4
+                    borderColor: '#fb4fa5',
+                    backgroundColor: '#fb4fa5',
+                    borderWidth: 3,
+                    borderCapStyle: 'round',
+                    borderJoinStyle: 'round',
+                    pointBackgroundColor: '#fb4fa5',
+                    pointBorderColor: '#ffe4f2',
+                    pointBorderWidth: 1.5,
+                    pointRadius: 0,
+                    pointHoverRadius: 6,
+                    pointHitRadius: 8,
+                    cubicInterpolationMode: 'monotone',
+                    tension: 0.4
                 }
             ]
         },
@@ -70,18 +92,43 @@ export function atualizarGrafico() {
             maintainAspectRatio: false,
             plugins: {
                 legend: {
-                    position: 'top'
+                    position: 'top',
+                    labels: {
+                        color: '#e2e8f0',
+                        usePointStyle: true,
+                        pointStyle: 'line',
+                        boxWidth: 20
+                    }
                 },
                 tooltip: {
+                    backgroundColor: 'rgba(15, 18, 32, 0.96)',
+                    titleColor: '#f8fafc',
+                    bodyColor: '#e2e8f0',
+                    borderColor: 'rgba(148, 163, 184, 0.3)',
+                    borderWidth: 1,
                     callbacks: {
                         label: (ctx) => `${ctx.dataset.label}: ${formatarMoeda(ctx.raw)}`
                     }
                 }
             },
             scales: {
+                x: {
+                    grid: {
+                        color: 'rgba(148, 163, 184, 0.12)',
+                        drawBorder: false
+                    },
+                    ticks: {
+                        color: '#aab4ca'
+                    }
+                },
                 y: {
                     beginAtZero: true,
+                    grid: {
+                        color: 'rgba(148, 163, 184, 0.16)',
+                        drawBorder: false
+                    },
                     ticks: {
+                        color: '#aab4ca',
                         callback: (valor) => formatarMoeda(valor)
                     }
                 }

@@ -11,6 +11,7 @@
   <input type="radio" name="fc-tabs" id="fc-tab-dashboard" checked />
   <input type="radio" name="fc-tabs" id="fc-tab-resumo" />
   <input type="radio" name="fc-tabs" id="fc-tab-novo" />
+  <input type="radio" name="fc-tabs" id="fc-tab-contas" />
 
   <div class="fc-tab-nav">
     <label for="fc-tab-dashboard"
@@ -25,6 +26,11 @@
     <label for="fc-tab-novo"
       >Novo Lançamento
       <i class="fa-solid fa-money-bill-transfer"></i>
+    </label>
+
+    <label for="fc-tab-contas"
+      >Contas a Pagar
+      <i class="fa-solid fa-wallet"></i>
     </label>
   </div>
 
@@ -122,7 +128,7 @@
     </div>
 
 
-    <div style="position: relative; height: 340px">
+    <div class="fc-chart-plot">
 
         <canvas id="fc-grafico-mensal"></canvas>
 
@@ -157,9 +163,6 @@
         <div class="fc-field">
           <label for="descricao">Descrição</label>
           <select id="descricao">
-            <option value="Conta de água">Conta de água</option>
-            <option value="Conta de luz">Conta de luz</option>
-            <option value="Conta de internet">Conta de internet</option>
             <option value="Cofrinho">Cofrinho</option>
             <option value="outros">Outros</option>
           </select>
@@ -183,47 +186,75 @@
           />
         </div>
 
-        <div class="fc-form-group"></div>
-        <label class="fc-type-title">Selecione o tipo de transação</label>
-        <div class="fc-type-toggle">
-          <input type="radio" name="tipo" id="fc-tipo-receita" />
-          <label for="fc-tipo-receita">
-            <svg
-              class="fc-icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M12 6V18" />
-              <path d="M6 12H18" />
-            </svg>
-            Receita
-          </label>
-          <input type="radio" name="tipo" id="fc-tipo-despesa" />
-          <label for="fc-tipo-despesa">
-            <svg
-              class="fc-icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M5 12H19" />
-            </svg>
-            Despesa
-          </label>
-        </div>
-
         <div class="fc-modal-actions">
           <button type="submit" class="fc-btn-primary">Salvar</button>
           <button type="reset" class="fc-btn-secondary">Cancelar</button>
         </div>
       </form>
+    </section>
+  </div>
+
+  <!-- Painel Contas a Pagar -->
+  <div class="fc-tab-panel" id="fc-panel-contas">
+    <section class="fc-section">
+      <h2 class="fc-section-title">Contas a pagar</h2>
+      <p class="fc-card-note">
+        Avisos para contas vencidas ou com vencimento nos próximos 7 dias.
+      </p>
+      <form id="fc-form-contas">
+        <div class="fc-field">
+          <label for="fc-conta-descricao">Descrição da conta</label>
+          <input
+            type="text"
+            id="fc-conta-descricao"
+            maxlength="120"
+            placeholder="Ex.: Conta de energia"
+            required
+          />
+        </div>
+
+        <div class="fc-field">
+          <label for="fc-conta-valor">Valor da conta</label>
+          <input
+            type="number"
+            id="fc-conta-valor"
+            step="0.01"
+            min="0.01"
+            inputmode="decimal"
+            placeholder="R$ 0,00"
+            required
+          />
+        </div>
+
+        <div class="fc-field">
+          <label for="fc-conta-vencimento">Data de vencimento</label>
+          <input type="date" id="fc-conta-vencimento" required />
+        </div>
+
+        <div class="fc-modal-actions">
+          <button type="submit" class="fc-btn-primary">Salvar</button>
+        </div>
+      </form>
+
+      <div
+        id="fc-contas-alerta"
+        class="fc-payables-alert"
+        role="alert"
+        hidden
+      ></div>
+
+      <table class="fc-table">
+        <thead>
+          <tr>
+            <th>Descrição</th>
+            <th>Valor</th>
+            <th>Vencimento</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="fc-contas-table-body"></tbody>
+      </table>
     </section>
   </div>
 </main>

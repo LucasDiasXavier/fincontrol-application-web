@@ -15,6 +15,7 @@
     font-weight: 600;
     color: var(--text-muted);
     margin-bottom: 6px;
+    margin-top: 10px;
 }
 
 .fc-field input,
@@ -46,81 +47,6 @@
 
 .fc-desc-outros-input.is-visible {
     display: block;
-}
-
-/* Toggle Receita / Despesa */
-
-.fc-form-group {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    width: 100%;
-}
-
-.fc-type-title {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-size: 14px;
-    font-weight: 600;
-    text-align: center;
-    color: var(--text-muted, #64748b);
-}
-
-.fc-type-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 80%;
-    margin: 0 auto;
-}
-
-.fc-type-toggle input[type="radio"] {
-    display: none;
-}
-
-.fc-type-toggle label {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 6px 12px;
-    background-color: #f3f4f6;
-    border: 1.5px solid transparent;
-    border-radius: 6px;
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: #4b5563;
-    cursor: pointer;
-    transition: all 0.2s ease-in-out;
-    user-select: none;
-}
-
-.fc-type-toggle label:hover {
-    background-color: #e5e7eb;
-}
-
-.fc-icon {
-    width: 15px;
-    height: 15px;
-}
-
-/* Selecionado: Receita (verde) */
-#fc-tipo-receita:checked ~ label[for="fc-tipo-receita"] {
-    background: var(--success-soft, #dcfce7);
-    border-color: var(--success, #22c55e);
-    color: var(--success, #15803d);
-    font-weight: 600;
-}
-
-/* Selecionado: Despesa (vermelho) */
-#fc-tipo-despesa:checked ~ label[for="fc-tipo-despesa"] {
-    background: var(--danger-soft, #fee2e2);
-    border-color: var(--danger, #ef4444);
-    color: var(--danger, #b91c1c);
-    font-weight: 600;
 }
 
 /* Ações do formulário */

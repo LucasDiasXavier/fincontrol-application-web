@@ -24,8 +24,6 @@ export function iniciarFormularioNovoLancamento(aoSalvarComSucesso) {
     form.addEventListener('submit', function (e) {
         e.preventDefault();
 
-        const tipoSelecionado = document.querySelector('input[name="tipo"]:checked');
-
         const descricao =
             selectDescricao.value === 'outros'
                 ? inputDescricaoOutros.value.trim()
@@ -50,17 +48,20 @@ export function iniciarFormularioNovoLancamento(aoSalvarComSucesso) {
         const valor = Number.parseFloat(valorNormalizado);
         const data = new Date().toISOString().slice(0, 10);
 
-        if (!descricao || !tipoSelecionado || Number.isNaN(valor) || valor <= 0) {
+        if (!descricao || Number.isNaN(valor) || valor <= 0) {
             mostrarAviso('Preencha todos os campos corretamente.', 'erro');
             return;
         }
 
-        const tipo = tipoSelecionado.id === 'fc-tipo-receita' ? 'receita' : 'despesa';
-
         botaoSalvar.disabled = true;
         botaoSalvar.textContent = 'Salvando...';
 
-        const sucesso = adicionarTransacao({ data, descricao, tipo, valor });
+        const sucesso = adicionarTransacao({
+            data,
+            descricao,
+            tipo: 'receita',
+            valor
+        });
 
         botaoSalvar.disabled = false;
         botaoSalvar.textContent = 'Salvar';

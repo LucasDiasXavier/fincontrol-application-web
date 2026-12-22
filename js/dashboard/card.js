@@ -8,7 +8,7 @@ import {
 
 
 
-export function renderizarCards(transacoes) {
+export function renderizarCards(transacoes, contasPendentes = []) {
 
     const saldo =
         transacoes.reduce(
@@ -75,6 +75,14 @@ export function renderizarCards(transacoes) {
                 0
             );
 
+    const despesasPendentesMes = contasPendentes
+        .filter(function (conta) {
+            return conta.data.startsWith(mesAtual());
+        })
+        .reduce(function (acc, conta) {
+            return acc + conta.valor;
+        }, 0);
+
 
     document.getElementById(
         'fc-valor-saldo'
@@ -91,6 +99,6 @@ export function renderizarCards(transacoes) {
     document.getElementById(
         'fc-valor-despesas'
     ).textContent =
-        formatarMoeda(despesasMes);
+        formatarMoeda(despesasMes + despesasPendentesMes);
 
 }
